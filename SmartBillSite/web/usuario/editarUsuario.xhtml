@@ -1,0 +1,196 @@
+<ui:composition template="/layout/masterPage.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets">
+    
+    <ui:define name="title">SmartBill - Usuarios</ui:define>
+    <ui:define name="content">
+        
+        <div class="container">
+            
+            <!-- Bloques de mensaje -->
+            <h:panelGroup id="mensajes">
+                <div class="card-body card-padding col-md-4 col-md-offset-5" style="z-index: 100; position: fixed;">
+                    <div class="alert alert-success fade in" id="msg-success" style="display:none;">
+                        <a href="#" class="close" data-dismiss="alert"><i class="fa fa-close"></i></a>
+                        <strong>Registro Exitoso: </strong><br/> <label id="txtMsjExito">#{usuarioController.mensaje.texto}</label>
+                    </div>
+                    <div class="alert alert-info fade in" id="msg-info" style="display:none;">
+                        <a href="#" class="close" data-dismiss="alert"><i class="fa fa-close"></i></a>
+                        <strong>Importante: </strong><br/> <label id="txtMsjInf">#{usuarioController.mensaje.texto}</label>
+                    </div>
+                    <div class="alert alert-warning fade in" id="msg-warning" style="display:none;">
+                        <a href="#" class="close" data-dismiss="alert"><i class="fa fa-close"></i></a>
+                        <strong>Atención: </strong><br/> <label id="txtMsjAdvrt">#{usuarioController.mensaje.texto}</label>
+                    </div>
+                    <div class="alert alert-danger fade in" id="msg-error" style="display:none;">
+                        <a href="#" class="close" data-dismiss="alert"><i class="fa fa-close"></i></a>
+                        <strong>Error: </strong><br/> <label id="txtMsjError">#{usuarioController.mensaje.texto}</label>
+                    </div>
+                    <h:form id="formMsg">
+                        <h:inputHidden id="tipoMsg" value="#{usuarioController.mensaje.tipo}"></h:inputHidden>
+                    </h:form>
+                </div>
+            </h:panelGroup>
+
+            <h:panelGrid id="mostrarMensaje">
+                <script type="text/javascript">
+                    showMessage($('#formMsg\\:tipoMsg').val(), "");
+                </script>
+            </h:panelGrid>
+            
+            <div class="row">
+
+                <div class="container container-alt">
+
+                    <div class="block-header">
+                        <h2>#{usuarioController.usuarioEdit.nombre}
+                            <small>#{usuarioController.usuarioEdit.email}</small>
+                        </h2>
+
+                        <ul class="actions m-t-20 hidden-xs">
+                            <li class="dropdown">
+                                <a href="" data-toggle="dropdown">
+                                    <i class="zmdi zmdi-more-vert"></i>
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-right">
+                                    <li>
+                                        <a href="">Privacy Settings</a>
+                                    </li>
+                                    <li>
+                                        <a href="">Account Settings</a>
+                                    </li>
+                                    <li>
+                                        <a href="">Other Settings</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card" id="profile-main">
+                        <div class="pm-overview c-overflow">
+
+                            <div class="pmo-pic">
+                                <div class="p-relative">
+                                    <a href="">
+                                        <img class="img-responsive" src="../resources/img/demo/profile-pics/profile-pic-2.jpg" alt=""></img>
+                                    </a>
+                                    <a href="" class="pmop-edit">
+                                        <i class="zmdi zmdi-camera"></i> <span class="hidden-xs">Update Perfil Picture</span>
+                                    </a>
+                                </div>                            
+                            </div>
+
+                            <div class="pmo-block pmo-contact hidden-xs">
+                                <h2>Contacto</h2>
+                                <ul>
+                                    <li><i class="zmdi zmdi-phone"></i> #{usuarioController.usuarioEdit.celular}</li>
+                                    <li><i class="zmdi zmdi-email"></i> #{usuarioController.usuarioEdit.email}</li>
+                                </ul>                            
+                            </div>
+                        </div>
+
+                        <div class="pm-body clearfix">
+                            <ul class="tab-nav tn-justified">
+                                <li class="active"><a href="">Perfil</a></li>                                                        
+                            </ul>
+
+                            <div class="pmb-block">
+                                <div class="pmbb-header">
+                                    <h2><i class="zmdi zmdi-account m-r-10"></i> Información Básica</h2>
+
+                                    <ul class="actions">
+                                        <li class="dropdown">
+                                            <a href="" data-toggle="dropdown">
+                                                <i class="zmdi zmdi-more-vert"></i>
+                                            </a>
+
+                                            <ul class="dropdown-menu dropdown-menu-right">
+                                                <li>
+                                                    <a data-ma-action="profile-edit" href="">Editar</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="pmbb-body p-l-30">
+                                    <div class="pmbb-view">
+                                        <br/>                                    
+                                        <dl class="dl-horizontal">
+                                            <dt>Nombre</dt>
+                                            <dd>#{usuarioController.usuarioEdit.nombre}</dd>
+                                        </dl>                                    
+                                        <dl class="dl-horizontal">
+                                            <dt>Email</dt>
+                                            <dd>#{usuarioController.usuarioEdit.email}</dd>
+                                        </dl>
+                                        <dl class="dl-horizontal">
+                                            <dt>Celular</dt>
+                                            <dd>#{usuarioController.usuarioEdit.celular}</dd>
+                                        </dl>                                    
+                                        <dl class="dl-horizontal">
+                                            <dt>Password</dt>
+                                            <dd>**********</dd>
+                                        </dl>
+                                    </div>
+                                    <h:form id="editarUsuario">
+                                        <div class="pmbb-edit">
+                                            <dl class="dl-horizontal">
+                                                <dt class="p-t-10">Nombre</dt>
+                                                <dd>
+                                                    <div class="fg-line">
+                                                        <h:inputText id="nombre" class="form-control" value="#{usuarioController.usuarioEdit.nombre}" required="true"></h:inputText>
+                                                    </div>
+                                                </dd>
+                                            </dl>                                        
+                                            <dl class="dl-horizontal">
+                                                <dt class="p-t-10">Email</dt>
+                                                <dd>
+                                                    <div class="fg-line">
+                                                        <h:inputText id="email" class="form-control" value="#{usuarioController.usuarioEdit.email}" required="true"></h:inputText>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+                                            <dl class="dl-horizontal">
+                                                <dt class="p-t-10">Celular</dt>
+                                                <dd>
+                                                    <div class="fg-line">
+                                                        <h:inputText id="celular" class="form-control" value="#{usuarioController.usuarioEdit.celular}" required="true"></h:inputText>
+                                                    </div>
+                                                </dd>
+                                            </dl>                                        
+                                            <dl class="dl-horizontal">
+                                                <dt class="p-t-10">Password</dt>
+                                                <dd>
+                                                    <div class="fg-line">
+                                                        <h:inputSecret id="pass" class="form-control" value="#{usuarioController.usuarioEdit.password}" required="true"></h:inputSecret>
+                                                    </div>
+                                                </dd>
+                                            </dl>
+
+                                            <div class="m-t-30">
+                                                <h:commandLink class="btn btn-primary btn-sm" actionListener="#{usuarioController.editarUsuario()}" >Guardar
+                                                    <f:ajax execute="editarUsuario" render="editarUsuario mensajes mostrarMensaje"/>
+                                                </h:commandLink>
+                                                <button data-ma-action="profile-edit-cancel" class="btn btn-link btn-sm">Cancelar</button>
+                                            </div>
+                                        </div>
+                                    </h:form>                                
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </div>
+         
+    </ui:define>
+
+    <ui:define name="scripts">
+        <h:outputScript library="js" name="app/usuario.js" />
+    </ui:define>
+
+</ui:composition>

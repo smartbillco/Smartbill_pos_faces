@@ -1,0 +1,165 @@
+<ui:composition template="/layout/masterPageLogin.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets">
+
+    <ui:define name="title">SmartBill - Empresa</ui:define>
+    <ui:define name="content">
+
+        <!-- Bloques de mensaje -->
+        <h:panelGroup id="mensajes">
+            <div class="card-body card-padding col-md-4 col-md-offset-7" style="z-index: 100; position: fixed;">
+                <div class="alert alert-success fade in" id="msg-success" style="display:none;">
+                    <a href="#" class="close" data-dismiss="alert"><i class="fa fa-close"></i></a>
+                    <strong>Registro Exitoso: </strong><br/> <label id="txtMsjExito">#{empresaController.mensaje.texto}</label>
+                </div>
+                <div class="alert alert-info fade in" id="msg-info" style="display:none;">
+                    <a href="#" class="close" data-dismiss="alert"><i class="fa fa-close"></i></a>
+                    <strong>Importante: </strong><br/> <label id="txtMsjInf">#{empresaController.mensaje.texto}</label>
+                </div>
+                <div class="alert alert-warning fade in" id="msg-warning" style="display:none;">
+                    <a href="#" class="close" data-dismiss="alert"><i class="fa fa-close"></i></a>
+                    <strong>Atención: </strong><br/> <label id="txtMsjAdvrt">#{empresaController.mensaje.texto}</label>
+                </div>
+                <div class="alert alert-danger fade in" id="msg-error" style="display:none;">
+                    <a href="#" class="close" data-dismiss="alert"><i class="fa fa-close"></i></a>
+                    <strong>Error: </strong><br/> <label id="txtMsjError">#{empresaController.mensaje.texto}</label>
+                </div>
+                <h:form id="formMsg">
+                    <h:inputHidden id="tipoMsg" value="#{empresaController.mensaje.tipo}"></h:inputHidden>
+                </h:form>
+            </div>
+        </h:panelGroup>
+        
+        <h:panelGrid id="mostrarMensaje">
+            <script type="text/javascript">
+                showMessage($('#formMsg\\:tipoMsg').val(), "");
+            </script>
+        </h:panelGrid>
+        
+        <div class="login-content">
+            <div class="lc-block toggled" id="2-register">
+                <div class="lcb-form">
+                    <h:form id="registrarEmpresa">
+
+                        <!--Header-->
+                        <h3 style="margin:0px"><i class="cyan" style="margin-left: 5%;"></i> Registrar Empresa</h3><br/>
+                        <!--Header-->
+
+                        <br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="fa fa-building"></i></span>
+                            <div class="fg-line">
+                                <h:inputText id="nit" class="form-control" value="#{empresaController.empresaReg.nit}" required="true" autocomplete="off"></h:inputText>
+                                <label class="fg-label">Nit</label>
+                            </div>
+                        </div>
+                        <br/><br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <div class="fg-line">
+                                <h:inputText id="nombreEmp" class="form-control" value="#{empresaController.empresaReg.nombre}" required="true" autocomplete="off"></h:inputText>                                
+                                <label class="fg-label">Nombre</label>
+                            </div>
+                        </div>
+                        <br/><br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <div class="fg-line">
+                                <h:inputText id="direccion" class="form-control" value="#{empresaController.empresaReg.direccion}" required="true" autocomplete="off"></h:inputText>
+                                <label class="fg-label">Dirección</label>                                    
+                            </div>
+                        </div>
+                        <br/><br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                            <div class="fg-line">                            
+                                <h:inputText id="emailEmp" class="form-control" value="#{empresaController.empresaReg.email}" required="true" autocomplete="off"></h:inputText>
+                                <label class="fg-label">Email</label>
+                            </div>
+                        </div>
+                        <br/><br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="fa fa-globe"></i></span>
+                            <div class="fg-line">
+                                <h:inputText id="pais" class="form-control" value="#{empresaController.empresaReg.pais}" required="true" autocomplete="off"></h:inputText>
+                                <label class="fg-label">Pais</label>
+                            </div>
+                        </div>                            
+                        <br/><br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="fa fa-phone"></i></span>
+                            <div class="fg-line">
+                                <h:inputText id="tel" class="form-control" value="#{empresaController.empresaReg.telefono}" required="true" autocomplete="off"></h:inputText>
+                                <label class="fg-label">Teléfono</label>
+                            </div>
+                        </div>
+                        <br/><br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <div class="fg-line">
+                                <h:inputText id="contacto" class="form-control" value="#{empresaController.empresaReg.contacto}" required="true" autocomplete="off"></h:inputText>
+                                <label class="fg-label">Contacto</label>
+                            </div>
+                        </div>
+                        <br/><br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                            <div class="fg-line">
+                                <h:inputSecret id="passEmp" class="form-control" value="#{empresaController.empresaReg.password}" required="true" autocomplete="off"></h:inputSecret>
+                                <label class="fg-label">Password</label>
+                            </div>
+                        </div>
+
+                        <h:commandLink class="btn btn-login btn-info btn-float" action="#{empresaController.registrarEmpresa()}" ><i class="zmdi zmdi-check"></i>                            
+                            <f:ajax execute="registrarEmpresa" render="mensajes mostrarMensaje"/>                            
+                        </h:commandLink>
+                    </h:form>
+                </div>
+
+                <div class="lcb-navigation">
+                    <h:form id="registro">
+                        <h:commandLink id="loginEmp" actionListener="#{usuarioController.login()}" immediate="true"><i class="zmdi zmdi-long-arrow-right"></i> <span>Sign in</span></h:commandLink>
+                        <a href="" data-ma-action="login-switch" data-ma-block="#l-forget-password"><i>?</i> <span>Restablecer Pwd</span></a>
+                    </h:form>
+                </div>
+            </div>
+            
+            <!-- Forgot Password -->
+            <div class="lc-block" id="l-forget-password">
+                <div class="lcb-form">
+                    <h:form id="formLogin">
+                        <p class="text-left">Para restablecer la contraseña, por favor ingrese su correo eléctronico, el sistema le enviará un mail con la nueva contraseña.</p>
+                        <br/>
+                        <div class="input-group fg-float">
+                            <span class="input-group-addon"><i class="zmdi zmdi-email"></i></span>
+                            <div class="fg-line">                            
+                                <h:inputText id="email" class="form-control" value="#{usuarioController.usuario.email}" required="true" autocomplete="off"></h:inputText>
+                                <label class="fg-label">Email Address</label>
+                            </div>
+                        </div>
+
+                        <h:commandLink class="btn btn-login btn-info btn-float" actionListener="#{usuarioController.recuperarPassword()}" ><i class="zmdi zmdi-check"></i>
+                            <f:setPropertyActionListener value="#{usuarioController.mensaje.texto}" target="#{empresaController.mensaje.texto}" />
+                            <f:setPropertyActionListener value="#{usuarioController.mensaje.tipo}" target="#{empresaController.mensaje.tipo}" />
+                            <f:ajax execute="formLogin" render="formLogin mensajes mostrarMensaje"/>
+                        </h:commandLink>
+                    </h:form>
+
+                </div>
+
+                <div class="lcb-navigation">
+                    <h:form id="forgot">
+                        <h:commandLink id="forgotEmp" actionListener="#{usuarioController.login()}" immediate="true"><i class="zmdi zmdi-long-arrow-right"></i> <span>Sign in</span></h:commandLink>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+
+    <ui:define name="scripts">
+        <h:outputScript library="js" name="app/empresa.js" />
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,164 @@
+/* Your custom styles */
+.btn:not(:disabled):not(.disabled) {
+    cursor: pointer;
+}
+.btn.blue-gradient {
+    -webkit-transition: .5s ease;
+    transition: .5s ease;
+    color: #fff;
+}
+
+.blue-gradient {
+    background: -webkit-linear-gradient(50deg,#45cafc,#303f9f)!important;
+    background: linear-gradient(40deg,#45cafc,#303f9f)!important;
+}
+.btn-rounded {
+    border-radius: 10em;
+}
+
+.btn-float {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    line-height: 46px!important;
+}
+
+.card.card-cascade.narrower .view {
+    margin-left: 4%;
+    margin-right: 4%;
+    margin-top: -20px;
+}
+.card.card-cascade .view.gradient-card-header {
+    padding: 1.6rem 1rem;
+    text-align: center;
+    border-radius: .25rem;
+    box-shadow: 0 5px 11px 0 rgba(0,0,0,.18), 0 4px 15px 0 rgba(0,0,0,.15);
+}
+
+.waves-effect {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    z-index: 1;
+}
+.rgba-white-slight {
+    background-color: rgba(255,255,255,.1);
+}
+
+.btn-floating {
+    width: 47px;
+    height: 47px;
+    position: relative;
+    z-index: 1;
+    vertical-align: middle;
+    display: inline-block;
+    overflow: hidden;
+    -webkit-transition: all .2s ease-in-out;
+    transition: all .2s ease-in-out;
+    margin: 10px;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 5px 11px 0 rgba(0,0,0,.18), 0 4px 15px 0 rgba(0,0,0,.15);
+}
+
+.btn-floating.btn-sm i {
+    font-size: .96154rem;
+}
+.btn-floating i {
+    display: inline-block;
+    width: inherit;
+    text-align: center;
+    color: #fff;
+}
+.btn-floating i {
+    font-size: 1.25rem;
+    line-height: 47px;
+}
+
+/* Botones Flotantes */
+.contenedor{
+  width:100px;
+  height:110px;
+  position:fixed;
+  right:0px;
+  bottom:0px;
+}
+
+.botonF1{
+  width:50px;
+  height:50px;
+  border-radius:100%;
+  right:0;
+  bottom:0;
+  position: fixed;
+  margin-right:40px;
+  margin-bottom:50px;
+  border:none;
+  outline:none;
+  color:#FFF;
+  font-size:25px !important;
+  text-align: -webkit-center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+  transition:.3s;  
+  -webkit-box-shadow: 2px 2px 12px 0px rgba(225,225,225,1);
+  -moz-box-shadow: 2px 2px 12px 0px rgba(225,225,225,1);
+  box-shadow: 2px 2px 12px 0px rgba(225,225,225,1);
+}
+.botonF1 .ui-icon {
+  width:25px;
+  height:25px;
+}  
+span{
+  transition:.5s;  
+}
+.botonF1:hover span{
+  transform:rotate(360deg);
+}
+.botonF1:active{
+  transform:scale(1.1);
+}
+.animacionVer{
+  transform:scale(1);
+}
+
+.mHeader{
+    height: 55px;
+    border-radius: 5px;
+}
+
+.menuUser{
+    margin-top: 12px !important;  
+    right: 0;
+    left: auto;
+    color: white !important;
+}
+
+.lcb-navigation a[id="frmRegistro:registerUsr"]:hover {
+    width: 150px;
+}
+
+.lcb-navigation a[id="forgot:forgotUsr"]:hover {
+    width: 90px;
+}
+
+.lcb-navigation a[id="registro:loginUsr"]:hover {
+    width: 90px;
+}
+
+.lcb-navigation a[id="frmRegistro:registerEmp"]:hover {
+    width: 150px;
+}
+
+.lcb-navigation a[id="forgot:forgotEmp"]:hover {
+    width: 90px;
+}
+
+.lcb-navigation a[id="registro:loginEmp"]:hover {
+    width: 90px;
+}

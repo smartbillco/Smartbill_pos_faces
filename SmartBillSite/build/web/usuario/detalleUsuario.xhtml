@@ -1,0 +1,217 @@
+<ui:composition template="/layout/masterPage.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+    
+    <ui:define name="title">SmartBill - Detalle Usuario</ui:define>
+    
+    <ui:define name="content">
+        
+        <div class="container">
+            <h:form>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="fg-line">                        
+                            <h:selectOneMenu id="estadoSrch" class="form-control" value="#{billUsuarioController.empresaSel.nit}">                            
+                                <f:ajax listener="#{billUsuarioController.changeEmpresa()}" render="tblResultados"/>
+                                <f:selectItem itemLabel="Seleccione Empresa..." itemValue=""  />
+                                <f:selectItems value="#{billUsuarioController.usuario.empresas}" var="emp" itemLabel="#{emp.nit} - #{emp.nombre}" itemValue="#{emp.nit}" />                            
+                            </h:selectOneMenu>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="fg-line">
+                            <div class="dtp-container dropdown fg-line">
+                                <input type='text' class="form-control date-picker" data-toggle="dropdown" placeholder="Fecha"/>
+                            </div>
+                        </div>
+                    </div>                
+                </div>
+                <br/><br/>
+
+                <h:panelGroup id="tblResultados">
+                    <div class="card card-cascade narrower">
+
+                        <!--Card image-->
+                        <div class="view gradient-card-header blue-gradient narrower py-2 mx-4 mb-3 d-flex justify-content-between align-items-center" style="height: 50px;">
+                            <a href="" class="col-12 text-center" style="font-size: 18px; color: white;">Facturas #{billUsuarioController.empresaSel.nombre}</a>
+                        </div>
+                        <!--/Card image-->
+
+                        <!--                    <div class="card-header">
+                                                <h2>Facturas {billUsuarioController.empresaSel.nombre}
+                                                    <small>{billUsuarioController.empresaSel.nit}</small>
+                                                </h2>
+                                            </div>-->
+
+                        <div class="px-4">
+
+                            <div class="table-responsive">
+
+                                <table id="data-table-basic" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="th-sm text-center">
+                                                Nro. Factura
+                                            </th>
+                                            <th class="th-lg text-center">
+                                                Fecha
+                                            </th>
+                                            <th class="th-lg text-center">
+                                                Empresa
+                                            </th>
+                                            <th class="th-sm text-center">
+                                                Cant. Elementos
+                                            </th>
+                                            <th class="th-lg text-center">
+                                                Valor Total
+                                            </th>                                    
+                                            <th class="th-sm text-center">
+                                                Opciones
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ui:repeat var="item" value="${billUsuarioController.usuario.facturasEmpresa}" varStatus="status">
+
+                                            <tr>                                        
+                                                <td>                                            
+                                                    <h:outputText value="${item.encabezado.numero_factura}"/>
+                                                </td>
+                                                <td>
+                                                    <h:outputText value="${item.encabezado.fecha}"/>
+                                                </td>
+                                                <td>
+                                                    <h:outputText value="${item.encabezado.nit} - ${item.encabezado.nombre}"/>
+                                                </td>
+                                                <td style="text-align: right">
+                                                    <h:outputText value="${item.pie.cantidad}"/>
+                                                </td>
+                                                <td style="text-align: right">
+                                                    <h:outputText value="${item.pie.valorTotal}"/>
+                                                </td>                                        
+                                                <td class="text-center">
+
+                                                    <h:commandLink actionListener="#{billUsuarioController.seleccionarFactura(status.index)}" >
+                                                        <span data-toggle="tooltip" data-placement="bottom" title="Detalle de Factura">
+                                                            <i class="fa fa-file-text-o ml-1" style="font-size: 18px" ></i>
+                                                        </span>                                                
+                                                        <f:ajax onevent="mostrarModal" render="modalDet"/>
+                                                    </h:commandLink>
+                                                    <h:commandLink immediate="true">
+                                                        <i data-toggle="tooltip" data-placement="bottom" title="Pdf de Factura" class="fa fa-file-pdf-o ml-1" style="font-size: 18px" ></i>
+                                                        <!--                                                <f:ajax execute="@form" render="@form" />-->
+                                                    </h:commandLink>
+                                                </td>
+                                            </tr>
+                                        </ui:repeat>
+
+                                    </tbody>
+                                </table>
+                                <!--Table-->
+                            </div>
+                            <hr class="my-0"/>
+                        </div>
+                    </div>
+                </h:panelGroup>
+
+            </h:form>
+
+            <h:panelGroup id="modalDet">
+                <!-- Modal Detalle -->
+                <div class="modal fade" id="modalContactForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog cascading-modal" role="document">
+                        <div class="modal-content" style="width: 550px; margin-left: -25px; margin-top: -6%;">
+
+                            <!--Modal cascading tabs-->
+                            <div class="modal-c-tabs">
+
+                                <!-- Nav tabs -->
+                                <div class="nav nav-tabs blue-gradient mHeader" role="tablist">
+                                    <div class="text-center col-md-12">
+                                        <h4 class="modal-title w-100" style="margin-top: 18px; font-weight: bold; color: white;">Factura No. #{billUsuarioController.facturaSel.encabezado.numero_factura}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <br/>
+
+                            <div class="col-md-12 text-center">
+                                <h4 style="font-weight: bold; color: black;">#{billUsuarioController.facturaSel.encabezado.nombre}</h4>
+                                <h7>#{billUsuarioController.facturaSel.encabezado.nit}</h7><br/>
+                                <h7>#{billUsuarioController.facturaSel.encabezado.resolucion}</h7>
+                                <h6>#{billUsuarioController.facturaSel.encabezado.fecha}</h6>                        
+                            </div>                    
+                            <div class="modal-body mx-6" style="padding-bottom: 5px;">                        
+                                <table class="table table-sm table-hover mb-0" id="tblItems">
+                                    <thead>
+                                        <tr>
+                                            <th class="th-sm text-center">
+                                                Cant.
+                                            </th>
+                                            <th class="th-lg text-center">
+                                                Producto
+                                            </th>
+                                            <th class="th-sm text-center">
+                                                Vr. Unitario
+                                            </th>
+                                            <th class="th-lg text-center">
+                                                Vr. Total
+                                            </th>                                    
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ui:repeat var="item" value="${billUsuarioController.facturaSel.items}" varStatus="status">
+                                            <tr>
+                                                <td>
+                                                    <h:outputText value="${item.cantidad}"/>
+                                                </td>
+                                                <td>
+                                                    <h:outputText value="${item.idProducto} - ${item.producto}"/>
+                                                </td>
+                                                <td style="text-align: right">
+                                                    <h:outputText value="${item.precio}"/>
+                                                </td>
+                                                <td style="text-align: right">
+                                                    <h:outputText value="${item.valorTotal}"/>
+                                                </td>                                        
+                                            </tr>
+                                        </ui:repeat>
+                                        <tr>
+                                            <td colspan="3" style="text-align: right" class="font-weight-bold">
+                                                Total:
+                                            </td>
+                                            <td style="text-align: right" class="font-weight-bold">
+                                                <h:outputText value="${billUsuarioController.facturaSel.pie.valorTotal}"/>
+                                            </td>                                        
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="modal-footer d-flex justify-content-center" style="padding: 8px;">                        
+                                <button type="button" class="btn btn-info z-depth-2 waves-effect waves-light btn-rounded blue-gradient" data-dismiss="modal" aria-label="Close">Cerrar</button>                            
+                            </div>                                        
+                        </div>
+                    </div>
+                </div>
+            </h:panelGroup>
+
+            <br/>        
+            <h:form id="frmBotones">
+                <div class="contenedor">
+                    <h:commandLink value="" action="#{billUsuarioController.toHome()}" class="btn-floating btn-sm botonF1 ui-state-highlight blue-gradient">
+                        <i class="fa fa-arrow-left"></i>
+                    </h:commandLink>
+                </div>
+            </h:form>
+        </div>
+        
+    </ui:define>
+        
+    <ui:define name="scripts">
+        <h:outputScript library="js" name="app/usuario.js" />
+    </ui:define>
+
+</ui:composition>
